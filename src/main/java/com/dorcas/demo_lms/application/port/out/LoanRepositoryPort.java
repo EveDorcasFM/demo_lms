@@ -1,10 +1,13 @@
 package com.dorcas.demo_lms.application.port.out;
 
-import java.util.Optional;
-
 import com.dorcas.demo_lms.domain.model.Loan;
 
+import java.util.Optional;
+
 public interface LoanRepositoryPort {
-    Loan save(Loan loan);
-    Optional<Loan> findById(Long id);
+
+  Loan save(Loan loan);
+
+  Optional<Loan> findById(Long id);
+
 }

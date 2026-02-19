@@ -1,7 +1,9 @@
 package com.dorcas.demo_lms.domain.exception;
 
 public class LoanNotFoundException extends RuntimeException {
-    public LoanNotFoundException(Long id) {
-        super("Loan not found with id: " + id);
-    }
+
+  public LoanNotFoundException(Long id) {
+    super("Loan not found with id: " + id);
+  }
+
 }

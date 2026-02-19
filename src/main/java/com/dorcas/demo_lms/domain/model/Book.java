@@ -1,11 +1,6 @@
 package com.dorcas.demo_lms.domain.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 @Getter
 @Setter
@@ -14,9 +9,11 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Book {
-    private Long id;
-    private String title;
-    private String author;
-    private String isbn;
-    private boolean available;
+
+  private Long id;
+  private String title;
+  private String author;
+  private String isbn;
+  private boolean available;
+
 }

@@ -1,19 +1,15 @@
 package com.dorcas.demo_lms.presentation.dto;
 
-import lombok.AllArgsConstructor;
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
 
-@Getter
-@Setter
-@ToString
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-public class LoanCreateRequest {
-    private Long userId;
-    private Long bookId;
+public record LoanCreateRequest(
+  @NotNull(message = "User ID is required")
+  Long userId,
+
+  @NotNull(message = "Book ID is required")
+  Long bookId
+) {
+
 }

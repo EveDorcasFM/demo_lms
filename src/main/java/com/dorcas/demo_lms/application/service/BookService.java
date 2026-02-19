@@ -16,38 +16,39 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BookService implements CreateBookUseCase, UpdateBookUseCase, DeleteBookUseCase, GetBookUseCase {
 
-    private final BookRepositoryPort bookRepositoryPort;
+  private final BookRepositoryPort bookRepositoryPort;
 
-    @Override
-    public Book createBook(Book book) {
-        return bookRepositoryPort.save(book);
-    }
+  @Override
+  public Book createBook(Book book) {
+    return bookRepositoryPort.save(book);
+  }
 
-    @Override
-    public Book updateBook(Long id, Book book) {
-        if (!bookRepositoryPort.existsById(id)) {
-            throw new BookNotFoundException(id);
-        }
-        book.setId(id);
-        return bookRepositoryPort.save(book);
+  @Override
+  public Book updateBook(Long id, Book book) {
+    if (!bookRepositoryPort.existsById(id)) {
+      throw new BookNotFoundException(id);
     }
+    book.setId(id);
+    return bookRepositoryPort.save(book);
+  }
 
-    @Override
-    public void deleteBook(Long id) {
-        if (!bookRepositoryPort.existsById(id)) {
-            throw new BookNotFoundException(id);
-        }
-        bookRepositoryPort.deleteById(id);
+  @Override
+  public void deleteBook(Long id) {
+    if (!bookRepositoryPort.existsById(id)) {
+      throw new BookNotFoundException(id);
     }
+    bookRepositoryPort.deleteById(id);
+  }
 
-    @Override
-    public Book getBookById(Long id) {
-        return bookRepositoryPort.findById(id)
-                .orElseThrow(() -> new BookNotFoundException(id));
-    }
+  @Override
+  public Book getBookById(Long id) {
+    return bookRepositoryPort.findById(id)
+      .orElseThrow(() -> new BookNotFoundException(id));
+  }
 
-    @Override
-    public List<Book> getAllBooks() {
-        return bookRepositoryPort.findAll();
-    }
+  @Override
+  public List<Book> getAllBooks() {
+    return bookRepositoryPort.findAll();
+  }
+
 }
