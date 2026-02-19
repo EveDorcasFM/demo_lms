@@ -1,9 +1,9 @@
 package com.dorcas.demo_lms.application.service;
 
-import com.dorcas.demo_lms.application.port.in.CreateBookUseCase;
-import com.dorcas.demo_lms.application.port.in.DeleteBookUseCase;
-import com.dorcas.demo_lms.application.port.in.GetBookUseCase;
-import com.dorcas.demo_lms.application.port.in.UpdateBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.CreateBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.DeleteBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.GetBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.UpdateBookUseCase;
 import com.dorcas.demo_lms.application.port.out.BookRepositoryPort;
 import com.dorcas.demo_lms.domain.exception.BookNotFoundException;
 import com.dorcas.demo_lms.domain.model.Book;

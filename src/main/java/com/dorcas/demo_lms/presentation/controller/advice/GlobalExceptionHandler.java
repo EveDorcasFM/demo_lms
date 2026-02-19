@@ -4,6 +4,8 @@ import com.dorcas.demo_lms.domain.exception.BookNotAvailableException;
 import com.dorcas.demo_lms.domain.exception.BookNotFoundException;
 import com.dorcas.demo_lms.domain.exception.LoanNotFoundException;
 import com.dorcas.demo_lms.domain.exception.UserNotFoundException;
+import com.dorcas.demo_lms.presentation.error.ErrorCode;
+import com.dorcas.demo_lms.presentation.error.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -18,46 +20,67 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-  @ExceptionHandler({UserNotFoundException.class, BookNotFoundException.class, LoanNotFoundException.class})
-  public ResponseEntity<Object> handleNotFoundException(RuntimeException ex) {
-    Map<String, Object> body = new HashMap<>();
-    body.put("timestamp", LocalDateTime.now());
-    body.put("message", ex.getMessage());
-    return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
-  }
+    @ExceptionHandler({UserNotFoundException.class, BookNotFoundException.class, LoanNotFoundException.class})
+    public ResponseEntity<ErrorResponse> handleNotFoundException(RuntimeException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.NOT_FOUND,
+                ErrorCode.RESOURCE_NOT_FOUND
+        );
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
 
-  @ExceptionHandler(BookNotAvailableException.class)
-  public ResponseEntity<Object> handleBookNotAvailableException(BookNotAvailableException ex) {
-    Map<String, Object> body = new HashMap<>();
-    body.put("timestamp", LocalDateTime.now());
-    body.put("message", ex.getMessage());
-    return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
-  }
+    @ExceptionHandler(BookNotAvailableException.class)
+    public ResponseEntity<ErrorResponse> handleBookNotAvailableException(BookNotAvailableException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.BOOK_NOT_AVAILABLE
+        );
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+    }
 
-  @ExceptionHandler(MethodArgumentNotValidException.class)
-  public ResponseEntity<Object> handleValidationExceptions(MethodArgumentNotValidException ex) {
-    Map<String, Object> body = new HashMap<>();
-    body.put("timestamp", LocalDateTime.now());
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getBindingResult().getAllErrors().forEach((error) -> {
+            String fieldName = ((FieldError) error).getField();
+            String errorMessage = error.getDefaultMessage();
+            errors.put(fieldName, errorMessage);
+        });
 
-    Map<String, String> errors = new HashMap<>();
-    ex.getBindingResult().getAllErrors().forEach((error) -> {
-      String fieldName = ((FieldError) error).getField();
-      String errorMessage = error.getDefaultMessage();
-      errors.put(fieldName, errorMessage);
-    });
+        ErrorResponse errorResponse = new ErrorResponse(
+                LocalDateTime.now(),
+                "Validation failed",
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.VALIDATION_ERROR,
+                errors
+        );
 
-    body.put("details", errors);
-    body.put("message", "Validation failed");
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+    }
 
-    return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
-  }
+    @ExceptionHandler(com.dorcas.demo_lms.domain.exception.MaxLoanLimitExceededException.class)
+    public ResponseEntity<ErrorResponse> handleMaxLoanLimitExceededException(com.dorcas.demo_lms.domain.exception.MaxLoanLimitExceededException ex) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.MAX_LOAN_LIMIT_EXCEEDED
+        );
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+    }
 
-  @ExceptionHandler(Exception.class)
-  public ResponseEntity<Object> handleGeneralException(Exception ex) {
-    Map<String, Object> body = new HashMap<>();
-    body.put("timestamp", LocalDateTime.now());
-    body.put("message", "An unexpected error occurred");
-    return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
-  }
-
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleGeneralException(Exception ex) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                LocalDateTime.now(),
+                "An unexpected error occurred",
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                ErrorCode.INTERNAL_SERVER_ERROR
+        );
+        return new ResponseEntity<>(errorResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }

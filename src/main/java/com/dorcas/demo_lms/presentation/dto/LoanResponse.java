@@ -10,7 +10,8 @@ public record LoanResponse(
   Long userId,
   Long bookId,
   LocalDate loanDate,
-  LocalDate returnDate
+  LocalDate returnDate,
+  Double penalty
 ) {
 
 }

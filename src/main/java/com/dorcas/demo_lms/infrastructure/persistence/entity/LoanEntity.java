@@ -34,4 +34,6 @@ public class LoanEntity {
 
   private LocalDate returnDate;
 
+  private Double penalty;
+
 }

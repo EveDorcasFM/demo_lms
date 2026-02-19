@@ -1,4 +1,4 @@
-package com.dorcas.demo_lms.application.port.in;
+package com.dorcas.demo_lms.application.port.in.users;
 
 public interface DeleteUserUseCase {
 

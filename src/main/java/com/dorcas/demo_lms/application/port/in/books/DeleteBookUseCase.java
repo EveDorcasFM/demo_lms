@@ -1,4 +1,4 @@
-package com.dorcas.demo_lms.application.port.in;
+package com.dorcas.demo_lms.application.port.in.books;
 
 public interface DeleteBookUseCase {
 

@@ -8,7 +8,10 @@ import com.dorcas.demo_lms.infrastructure.persistence.repository.JpaLoanReposito
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -27,6 +30,32 @@ public class LoanAdapter implements LoanRepositoryPort {
   @Override
   public Optional<Loan> findById(Long id) {
     return jpaLoanRepository.findById(id).map(mapper::toDomain);
+  }
+
+  @Override
+  public long countActiveLoans(Long userId) {
+    return jpaLoanRepository.countByUserIdAndReturnDateIsNull(userId);
+  }
+
+  @Override
+  public List<Loan> findActiveLoans() {
+    return jpaLoanRepository.findByReturnDateIsNull().stream()
+      .map(mapper::toDomain)
+      .collect(Collectors.toList());
+  }
+
+  @Override
+  public List<Loan> findReturnedLoans() {
+    return jpaLoanRepository.findByReturnDateIsNotNull().stream()
+      .map(mapper::toDomain)
+      .collect(Collectors.toList());
+  }
+
+  @Override
+  public List<Loan> findOverdueLoans(LocalDate dueDate) {
+    return jpaLoanRepository.findOverdue(dueDate).stream()
+      .map(mapper::toDomain)
+      .collect(Collectors.toList());
   }
 
 }

@@ -1,9 +1,9 @@
 package com.dorcas.demo_lms.presentation.controller;
 
-import com.dorcas.demo_lms.application.port.in.CreateUserUseCase;
-import com.dorcas.demo_lms.application.port.in.DeleteUserUseCase;
-import com.dorcas.demo_lms.application.port.in.GetUserUseCase;
-import com.dorcas.demo_lms.application.port.in.UpdateUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.CreateUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.DeleteUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.GetUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.UpdateUserUseCase;
 import com.dorcas.demo_lms.domain.model.User;
 import com.dorcas.demo_lms.presentation.dto.UserCreateRequest;
 import com.dorcas.demo_lms.presentation.dto.UserResponse;
@@ -33,18 +33,20 @@ public class UserController {
   public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserCreateRequest request) {
     User user = mapper.toDomain(request);
     User createdUser = createUserUseCase.createUser(user);
+    UserResponse response = mapper.toResponse(createdUser);
     return ResponseEntity
       .status(HttpStatus.CREATED)
-      .body(mapper.toResponse(createdUser));
+      .body(response);
   }
 
   @PutMapping("/{id}")
   public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest request) {
     User user = mapper.toDomain(request);
     User updatedUser = updateUserUseCase.updateUser(id, user);
+    UserResponse response = mapper.toResponse(updatedUser);
     return ResponseEntity
       .status(HttpStatus.OK)
-      .body(mapper.toResponse(updatedUser));
+      .body(response);
   }
 
   @DeleteMapping("/{id}")
@@ -56,7 +58,8 @@ public class UserController {
   @GetMapping("/{id}")
   public ResponseEntity<UserResponse> getUserById(@PathVariable Long id) {
     User user = getUserUseCase.getUserById(id);
-    return ResponseEntity.status(HttpStatus.OK).body(mapper.toResponse(user));
+    UserResponse response = mapper.toResponse(user);
+    return ResponseEntity.status(HttpStatus.OK).body(response);
   }
 
   @GetMapping

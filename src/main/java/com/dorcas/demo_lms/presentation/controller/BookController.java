@@ -1,9 +1,9 @@
 package com.dorcas.demo_lms.presentation.controller;
 
-import com.dorcas.demo_lms.application.port.in.CreateBookUseCase;
-import com.dorcas.demo_lms.application.port.in.DeleteBookUseCase;
-import com.dorcas.demo_lms.application.port.in.GetBookUseCase;
-import com.dorcas.demo_lms.application.port.in.UpdateBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.CreateBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.DeleteBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.GetBookUseCase;
+import com.dorcas.demo_lms.application.port.in.books.UpdateBookUseCase;
 import com.dorcas.demo_lms.domain.model.Book;
 import com.dorcas.demo_lms.presentation.dto.BookCreateRequest;
 import com.dorcas.demo_lms.presentation.dto.BookResponse;
@@ -33,18 +33,20 @@ public class BookController {
   public ResponseEntity<BookResponse> createBook(@Valid @RequestBody BookCreateRequest request) {
     Book book = mapper.toDomain(request);
     Book createdBook = createBookUseCase.createBook(book);
+    BookResponse response = mapper.toResponse(createdBook);
     return ResponseEntity
       .status(HttpStatus.CREATED)
-      .body(mapper.toResponse(createdBook));
+      .body(response);
   }
 
   @PutMapping("/{id}")
   public ResponseEntity<BookResponse> updateBook(@PathVariable Long id, @Valid @RequestBody BookUpdateRequest request) {
     Book book = mapper.toDomain(request);
     Book updatedBook = updateBookUseCase.updateBook(id, book);
+    BookResponse response = mapper.toResponse(updatedBook);
     return ResponseEntity
       .status(HttpStatus.OK)
-      .body(mapper.toResponse(updatedBook));
+      .body(response);
   }
 
   @DeleteMapping("/{id}")
@@ -56,7 +58,8 @@ public class BookController {
   @GetMapping("/{id}")
   public ResponseEntity<BookResponse> getBookById(@PathVariable Long id) {
     Book book = getBookUseCase.getBookById(id);
-    return ResponseEntity.status(HttpStatus.OK).body(mapper.toResponse(book));
+    BookResponse response = mapper.toResponse(book);
+    return ResponseEntity.status(HttpStatus.OK).body(response);
   }
 
   @GetMapping

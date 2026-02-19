@@ -1,9 +1,9 @@
 package com.dorcas.demo_lms.application.service;
 
-import com.dorcas.demo_lms.application.port.in.CreateUserUseCase;
-import com.dorcas.demo_lms.application.port.in.DeleteUserUseCase;
-import com.dorcas.demo_lms.application.port.in.GetUserUseCase;
-import com.dorcas.demo_lms.application.port.in.UpdateUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.CreateUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.DeleteUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.GetUserUseCase;
+import com.dorcas.demo_lms.application.port.in.users.UpdateUserUseCase;
 import com.dorcas.demo_lms.application.port.out.UserRepositoryPort;
 import com.dorcas.demo_lms.domain.exception.UserNotFoundException;
 import com.dorcas.demo_lms.domain.model.User;
