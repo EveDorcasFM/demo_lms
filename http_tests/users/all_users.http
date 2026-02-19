@@ -1,0 +1,32 @@
+### Create a new user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com"
+}
+
+> {%
+    client.global.set("userId", response.body.id);
+%}
+
+### Get all users
+GET {{baseUrl}}/api/users
+
+### Get user by ID
+GET {{baseUrl}}/api/users/{{userId}}
+
+### Update user
+PUT {{baseUrl}}/api/users/{{userId}}
+Content-Type: application/json
+
+{
+    "firstName": "Johnny",
+    "lastName": "Doe",
+    "email": "johnny.doe@example.com"
+}
+
+### Delete user
+DELETE {{baseUrl}}/api/users/{{userId}}

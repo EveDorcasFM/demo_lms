@@ -14,16 +14,16 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class BookAdapter implements BookRepositoryPort {
+public class BookRepositoryAdapter implements BookRepositoryPort {
 
   private final JpaBookRepository jpaBookRepository;
   private final BookEntityMapper mapper;
 
   @Override
   public Book save(Book book) {
-    BookEntity entity = mapper.toEntity(book);
-    BookEntity savedEntity = jpaBookRepository.save(entity);
-    return mapper.toDomain(savedEntity);
+    BookEntity bookEntity = mapper.toEntity(book);
+    BookEntity savedBookEntity = jpaBookRepository.save(bookEntity);
+    return mapper.toDomain(savedBookEntity);
   }
 
   @Override

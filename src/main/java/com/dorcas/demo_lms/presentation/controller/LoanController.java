@@ -6,8 +6,8 @@ import com.dorcas.demo_lms.application.port.in.loans.GetActiveLoansUseCase;
 import com.dorcas.demo_lms.application.port.in.loans.GetOverdueLoansUseCase;
 import com.dorcas.demo_lms.application.port.in.loans.GetReturnedLoansUseCase;
 import com.dorcas.demo_lms.domain.model.Loan;
-import com.dorcas.demo_lms.presentation.dto.LoanCreateRequest;
-import com.dorcas.demo_lms.presentation.dto.LoanResponse;
+import com.dorcas.demo_lms.presentation.dto.loans.LoanCreateRequest;
+import com.dorcas.demo_lms.presentation.dto.loans.LoanResponse;
 import com.dorcas.demo_lms.presentation.mapper.LoanDtoMapper;
 
 import jakarta.validation.Valid;

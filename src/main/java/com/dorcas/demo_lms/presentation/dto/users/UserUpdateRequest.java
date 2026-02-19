@@ -1,4 +1,4 @@
-package com.dorcas.demo_lms.presentation.dto;
+package com.dorcas.demo_lms.presentation.dto.users;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Builder;
 
 @Builder
-public record UserCreateRequest(
+public record UserUpdateRequest(
   @NotBlank(message = "First name is required")
   @Size(min = 2, max = 50, message = "First name must be between 2 and 50 characters")
   String firstName,
@@ -17,7 +17,6 @@ public record UserCreateRequest(
 
   @NotBlank(message = "Email is required")
   @Email(message = "Email should be valid")
-  @Size(max = 100, message = "Email must be at most 100 characters")
   String email
 ) {
 

@@ -14,16 +14,16 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class UserAdapter implements UserRepositoryPort {
+public class UserRepositoryAdapter implements UserRepositoryPort {
 
   private final JpaUserRepository jpaUserRepository;
   private final UserEntityMapper mapper;
 
   @Override
   public User save(User user) {
-    UserEntity entity = mapper.toEntity(user);
-    UserEntity savedEntity = jpaUserRepository.save(entity);
-    return mapper.toDomain(savedEntity);
+    UserEntity userEntity = mapper.toEntity(user);
+    UserEntity savedUserEntity = jpaUserRepository.save(userEntity);
+    return mapper.toDomain(savedUserEntity);
   }
 
   @Override

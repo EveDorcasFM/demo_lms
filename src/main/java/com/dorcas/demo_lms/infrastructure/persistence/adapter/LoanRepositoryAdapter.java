@@ -15,16 +15,16 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class LoanAdapter implements LoanRepositoryPort {
+public class LoanRepositoryAdapter implements LoanRepositoryPort {
 
   private final JpaLoanRepository jpaLoanRepository;
   private final LoanEntityMapper mapper;
 
   @Override
   public Loan save(Loan loan) {
-    LoanEntity entity = mapper.toEntity(loan);
-    LoanEntity savedEntity = jpaLoanRepository.save(entity);
-    return mapper.toDomain(savedEntity);
+    LoanEntity loanEntity = mapper.toEntity(loan);
+    LoanEntity savedLoanEntity = jpaLoanRepository.save(loanEntity);
+    return mapper.toDomain(savedLoanEntity);
   }
 
   @Override

@@ -1,0 +1,52 @@
+### Create a user for loan testing
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "email": "alice.smith@example.com"
+}
+
+> {%
+    client.global.set("loanUserId", response.body.id);
+%}
+
+### Create a book for loan testing
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "The Pragmatic Programmer",
+  "author": "Andrew Hunt",
+  "isbn": "9780201616224"
+}
+
+> {%
+    client.global.set("loanBookId", response.body.id);
+%}
+
+### Borrow a book
+POST {{baseUrl}}/api/loans/borrow
+Content-Type: application/json
+
+{
+  "userId": {{loanUserId}},
+  "bookId": {{loanBookId}}
+}
+
+> {%
+    client.global.set("loanId", response.body.id);
+%}
+
+### Get active loans
+GET {{baseUrl}}/api/loans/active
+
+### Get overdue loans
+GET {{baseUrl}}/api/loans/overdue
+
+### Return a book
+POST {{baseUrl}}/api/loans/{{loanId}}/return
+
+### Get returned loans
+GET {{baseUrl}}/api/loans/returned

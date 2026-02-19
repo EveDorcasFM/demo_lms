@@ -1,0 +1,32 @@
+### Create a new book
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "isbn": "9780132350884"
+}
+
+> {%
+    client.global.set("bookId", response.body.id);
+%}
+
+### Get all books
+GET {{baseUrl}}/api/books
+
+### Get book by ID
+GET {{baseUrl}}/api/books/{{bookId}}
+
+### Update book
+PUT {{baseUrl}}/api/books/{{bookId}}
+Content-Type: application/json
+
+{
+  "title": "Clean Code (Updated)",
+  "author": "Uncle Bob",
+  "isbn": "9780132350884"
+}
+
+### Delete book
+DELETE {{baseUrl}}/api/books/{{bookId}}

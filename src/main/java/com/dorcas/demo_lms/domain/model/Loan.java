@@ -1,8 +1,13 @@
 package com.dorcas.demo_lms.domain.model;
 
-import lombok.*;
-
 import java.time.LocalDate;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 @Getter
 @Setter
@@ -11,6 +16,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Loan {
+
+  public static final int LOAN_DURATION_DAYS = 14;
 
   private Long id;
   private User user;

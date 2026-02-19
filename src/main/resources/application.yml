@@ -1,3 +1,24 @@
 spring:
   application:
     name: demo_lms
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/demo_lms_db
+    username: postgres
+    password: Password123*/
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080

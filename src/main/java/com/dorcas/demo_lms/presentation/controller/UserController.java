@@ -1,22 +1,31 @@
 package com.dorcas.demo_lms.presentation.controller;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.dorcas.demo_lms.application.port.in.users.CreateUserUseCase;
 import com.dorcas.demo_lms.application.port.in.users.DeleteUserUseCase;
 import com.dorcas.demo_lms.application.port.in.users.GetUserUseCase;
 import com.dorcas.demo_lms.application.port.in.users.UpdateUserUseCase;
 import com.dorcas.demo_lms.domain.model.User;
-import com.dorcas.demo_lms.presentation.dto.UserCreateRequest;
-import com.dorcas.demo_lms.presentation.dto.UserResponse;
-import com.dorcas.demo_lms.presentation.dto.UserUpdateRequest;
+import com.dorcas.demo_lms.presentation.dto.users.UserCreateRequest;
+import com.dorcas.demo_lms.presentation.dto.users.UserResponse;
+import com.dorcas.demo_lms.presentation.dto.users.UserUpdateRequest;
 import com.dorcas.demo_lms.presentation.mapper.UserDtoMapper;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/users")

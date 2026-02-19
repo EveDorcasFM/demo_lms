@@ -1,4 +1,4 @@
-package com.dorcas.demo_lms.presentation.dto;
+package com.dorcas.demo_lms.presentation.dto.loans;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;

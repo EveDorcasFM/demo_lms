@@ -1,4 +1,4 @@
-package com.dorcas.demo_lms.presentation.dto;
+package com.dorcas.demo_lms.presentation.dto.users;
 
 import lombok.Builder;
 

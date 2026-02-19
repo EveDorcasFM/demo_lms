@@ -1,4 +1,4 @@
-package com.dorcas.demo_lms.presentation.dto;
+package com.dorcas.demo_lms.presentation.dto.books;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

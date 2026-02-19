@@ -1,9 +1,10 @@
 package com.dorcas.demo_lms.presentation.mapper;
 
 import com.dorcas.demo_lms.domain.model.Book;
-import com.dorcas.demo_lms.presentation.dto.BookCreateRequest;
-import com.dorcas.demo_lms.presentation.dto.BookResponse;
-import com.dorcas.demo_lms.presentation.dto.BookUpdateRequest;
+import com.dorcas.demo_lms.presentation.dto.books.BookCreateRequest;
+import com.dorcas.demo_lms.presentation.dto.books.BookResponse;
+import com.dorcas.demo_lms.presentation.dto.books.BookUpdateRequest;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;

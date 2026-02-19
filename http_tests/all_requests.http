@@ -1,0 +1,12 @@
+import books/all_books.http
+import users/all_users.http
+import loans/all_loans.http
+
+###
+run books/all_books.http
+
+###
+run users/all_users.http
+
+###
+run loans/all_loans.http

@@ -35,7 +35,6 @@ public class LoanService implements BorrowBookUseCase, ReturnBookUseCase, GetAct
   private final UserRepositoryPort userRepositoryPort;
   
   private static final int MAX_LOANS = 3;
-  private static final int LOAN_DURATION_DAYS = 14;
   private static final double DAILY_PENALTY_AMOUNT = 5.0;
 
   @Override
@@ -80,7 +79,7 @@ public class LoanService implements BorrowBookUseCase, ReturnBookUseCase, GetAct
     LocalDate returnDate = LocalDate.now();
     loan.setReturnDate(returnDate);
     
-    LocalDate dueDate = loan.getLoanDate().plusDays(LOAN_DURATION_DAYS);
+    LocalDate dueDate = loan.getLoanDate().plusDays(Loan.LOAN_DURATION_DAYS);
     if (returnDate.isAfter(dueDate)) {
         long overdueDays = ChronoUnit.DAYS.between(dueDate, returnDate);
         double penalty = overdueDays * DAILY_PENALTY_AMOUNT;
@@ -107,7 +106,7 @@ public class LoanService implements BorrowBookUseCase, ReturnBookUseCase, GetAct
   @Transactional(readOnly = true)
   @Override
   public List<Loan> getOverdueLoans() {
-    return loanRepositoryPort.findOverdueLoans(LocalDate.now().minusDays(LOAN_DURATION_DAYS));
+    return loanRepositoryPort.findOverdueLoans(LocalDate.now().minusDays(Loan.LOAN_DURATION_DAYS));
   }
 
 }

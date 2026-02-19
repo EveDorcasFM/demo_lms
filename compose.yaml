@@ -3,7 +3,7 @@ services:
     image: 'postgres:16'
     environment:
       - 'POSTGRES_DB=demo_lms_db'
-      - 'POSTGRES_PASSWORD=postgres'
-      - 'POSTGRES_USER=Password123*/'
+      - 'POSTGRES_PASSWORD=Password123*/'
+      - 'POSTGRES_USER=postgres'
     ports:
       - '5433:5432'

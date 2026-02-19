@@ -1,8 +1,8 @@
-package com.dorcas.demo_lms.presentation.dto;
-
-import lombok.Builder;
+package com.dorcas.demo_lms.presentation.dto.loans;
 
 import java.time.LocalDate;
+
+import lombok.Builder;
 
 @Builder
 public record LoanResponse(
@@ -11,6 +11,7 @@ public record LoanResponse(
   Long bookId,
   LocalDate loanDate,
   LocalDate returnDate,
+  LocalDate maxReturnDate,
   Double penalty
 ) {
 
