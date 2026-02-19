@@ -17,6 +17,7 @@ public record UserCreateRequest(
 
   @NotBlank(message = "Email is required")
   @Email(message = "Email should be valid")
+  @Size(max = 100, message = "Email must be at most 100 characters")
   String email
 ) {
 

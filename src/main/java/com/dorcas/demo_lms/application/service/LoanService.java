@@ -1,6 +1,16 @@
 package com.dorcas.demo_lms.application.service;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.dorcas.demo_lms.application.port.in.loans.BorrowBookUseCase;
+import com.dorcas.demo_lms.application.port.in.loans.GetActiveLoansUseCase;
+import com.dorcas.demo_lms.application.port.in.loans.GetOverdueLoansUseCase;
+import com.dorcas.demo_lms.application.port.in.loans.GetReturnedLoansUseCase;
 import com.dorcas.demo_lms.application.port.in.loans.ReturnBookUseCase;
 import com.dorcas.demo_lms.application.port.out.BookRepositoryPort;
 import com.dorcas.demo_lms.application.port.out.LoanRepositoryPort;
@@ -8,23 +18,13 @@ import com.dorcas.demo_lms.application.port.out.UserRepositoryPort;
 import com.dorcas.demo_lms.domain.exception.BookNotAvailableException;
 import com.dorcas.demo_lms.domain.exception.BookNotFoundException;
 import com.dorcas.demo_lms.domain.exception.LoanNotFoundException;
+import com.dorcas.demo_lms.domain.exception.MaxLoanLimitExceededException;
 import com.dorcas.demo_lms.domain.exception.UserNotFoundException;
 import com.dorcas.demo_lms.domain.model.Book;
 import com.dorcas.demo_lms.domain.model.Loan;
 import com.dorcas.demo_lms.domain.model.User;
-import com.dorcas.demo_lms.domain.exception.MaxLoanLimitExceededException;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDate;
-
-import com.dorcas.demo_lms.application.port.in.loans.GetActiveLoansUseCase;
-import com.dorcas.demo_lms.application.port.in.loans.GetReturnedLoansUseCase;
-import com.dorcas.demo_lms.application.port.in.loans.GetOverdueLoansUseCase;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -92,16 +92,19 @@ public class LoanService implements BorrowBookUseCase, ReturnBookUseCase, GetAct
     return loanRepositoryPort.save(loan);
   }
 
+  @Transactional(readOnly = true)
   @Override
   public List<Loan> getActiveLoans() {
     return loanRepositoryPort.findActiveLoans();
   }
 
+  @Transactional(readOnly = true)
   @Override
   public List<Loan> getReturnedLoans() {
     return loanRepositoryPort.findReturnedLoans();
   }
 
+  @Transactional(readOnly = true)
   @Override
   public List<Loan> getOverdueLoans() {
     return loanRepositoryPort.findOverdueLoans(LocalDate.now().minusDays(LOAN_DURATION_DAYS));
